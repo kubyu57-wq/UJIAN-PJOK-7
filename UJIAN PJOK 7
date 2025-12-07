@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Assessment Sumatif PJOK Kelas 7</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f3f4f6;
+      color: #111827;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 14px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-right: 8px;
+    }
+
+    button.primary {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    button.primary:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .timer {
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e5e7eb;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      margin-right: 6px;
+    }
+
+    .question {
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+
+    .question:last-child {
+      border-bottom: none;
+    }
+
+    .answers label {
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+
+    .answers input {
+      margin-right: 6px;
+    }
+
+    .info {
+      font-size: 13px;
+      color: #4b5563;
+      margin-top: 4px;
+    }
+
+    .cert {
+      border: 2px solid #2563eb;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .cert h2 {
+      margin-bottom: 4px;
+    }
+
+    .cert h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+
+    .cert-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    .cert-item {
+      min-width: 140px;
+    }
+
+    .text-center { text-align: center; }
+    .mt-8 { margin-top: 8px; }
+    .mt-16 { margin-top: 16px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- SCREEN 1: INPUT IDENTITAS -->
+  <div id="start-screen" class="card">
+    <h1>Assessment Akhir Semester Ganjil</h1>
+    <h2>PJOK Kelas 7</h2>
+    <p>Silakan isi identitas sebelum memulai ujian.</p>
+    <form id="identity-form">
+      <label for="student-name">Nama Lengkap</label>
+      <input type="text" id="student-name" name="studentName" required>
+
+      <label for="student-class">Kelas</label>
+      <input type="text" id="student-class" name="studentClass" required>
+
+      <button type="submit" class="primary">Lanjut ke Petunjuk</button>
+    </form>
+  </div>
+
+  <!-- SCREEN 2: PETUNJUK -->
+  <div id="instruction-screen" class="card hidden">
+    <h2>Petunjuk Pengerjaan</h2>
+    <ul>
+      <li>Kerjakan semua soal.</li>
+      <li>Pilih satu jawaban yang paling tepat.</li>
+      <li>Waktu pengerjaan: <strong>90 menit</strong>.</li>
+      <li>Ujian menggunakan mode <strong>layar penuh</strong>. Jangan menekan tombol Home atau berpindah aplikasi.</li>
+      <li>Jika keluar dari mode ujian (misalnya menekan tombol Home), <strong>ujian akan diulang dari awal</strong>.</li>
+      <li>Anda <strong>tidak dapat mengumpulkan jawaban sebelum 30 menit pertama</strong> berakhir.</li>
+    </ul>
+    <p class="info">
+      Setelah menekan tombol “Mulai Ujian”, waktu akan langsung berjalan dan layar akan masuk mode penuh.
+    </p>
+    <button id="btn-start-exam" class="primary">Mulai Ujian</button>
+    <button class="secondary" id="btn-back-identity">Kembali</button>
+  </div>
+
+  <!-- SCREEN 3: UJIAN -->
+  <div id="exam-screen" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <div>
+        <div class="badge" id="badge-name">Nama: -</div>
+        <div class="badge" id="badge-class">Kelas: -</div>
+      </div>
+      <div>
+        <span>Waktu tersisa: </span>
+        <span class="timer" id="timer-display">90:00</span>
+      </div>
+    </div>
+
+    <p class="info mt-8">
+      Tombol submit akan aktif setelah 30 menit ujian berjalan.
+      <span id="min-submit-info"></span>
+    </p>
+
+    <form id="quiz-form" class="mt-16">
+      <!-- SOAL 1-50 -->
+      <div class="question">
+        <strong>1. Permainan invasi ditandai dengan…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q1" value="a"> A. Memukul bola ke lapangan lawan</label>
+          <label><input type="radio" name="q1" value="b"> B. Menguasai wilayah lawan</label>
+          <label><input type="radio" name="q1" value="c"> C. Menghalau bola di net</label>
+          <label><input type="radio" name="q1" value="d"> D. Melempar bola ke ring</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>2. Bola voli termasuk permainan…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q2" value="a"> A. Invasi</label>
+          <label><input type="radio" name="q2" value="b"> B. Net</label>
+          <label><input type="radio" name="q2" value="c"> C. Lapangan</label>
+          <label><input type="radio" name="q2" value="d"> D. Target</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>3. Teknik dasar pencak silat yang mengelabui lawan disebut…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q3" value="a"> A. Tendangan</label>
+          <label><input type="radio" name="q3" value="b"> B. Pukulan</label>
+          <label><input type="radio" name="q3" value="c"> C. Kuda-kuda</label>
+          <label><input type="radio" name="q3" value="d"> D. Elakan</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>4. Dalam bola basket, “traveling” terjadi saat pemain…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q4" value="a"> A. Memantulkan bola dua kali</label>
+          <label><input type="radio" name="q4" value="b"> B. Berjalan tanpa memantul</label>
+          <label><input type="radio" name="q4" value="c"> C. Menyentuh bola dua kali</label>
+          <label><input type="radio" name="q4" value="d"> D. Melempar bola ke ring</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>5. Permainan kasti termasuk kategori…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q5" value="a"> A. Bola besar</label>
+          <label><input type="radio" name="q5" value="b"> B. Bola kecil</label>
+          <label><input type="radio" name="q5" value="c"> C. Permainan net</label>
+          <label><input type="radio" name="q5" value="d"> D. Permainan target</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>6. Manakah yang BUKAN permainan invasi?</strong>
+        <div class="answers">
+          <label><input type="radio" name="q6" value="a"> A. Sepak bola</label>
+          <label><input type="radio" name="q6" value="b"> B. Bola basket</label>
+          <label><input type="radio" name="q6" value="c"> C. Bulutangkis</label>
+          <label><input type="radio" name="q6" value="d"> D. Hoki</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>7. Dalam pencak silat, posisi siap bertahan disebut…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q7" value="a"> A. Kuda-kuda tengah</label>
+          <label><input type="radio" name="q7" value="b"> B. Kuda-kuda depan</label>
+          <label><input type="radio" name="q7" value="c"> C. Kuda-kuda samping</label>
+          <label><input type="radio" name="q7" value="d"> D. Kuda-kuda belakang</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>8. Smash dalam voli dilakukan untuk…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q8" value="a"> A. Menahan</label>
+          <label><input type="radio" name="q8" value="b"> B. Menyerang</label>
+          <label><input type="radio" name="q8" value="c"> C. Mengumpan</label>
+          <label><input type="radio" name="q8" value="d"> D. Menahan bola</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>9. Dalam rounders, pemain yang memukul bola disebut…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q9" value="a"> A. Pelari</label>
+          <label><input type="radio" name="q9" value="b"> B. Penjaga base</label>
+          <label><input type="radio" name="q9" value="c"> C. Pemukul</label>
+          <label><input type="radio" name="q9" value="d"> D. Penangkap</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>10. Futsal menggunakan bola yang lebih…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q10" value="a"> A. Berat</label>
+          <label><input type="radio" name="q10" value="b"> B. Kecil</label>
+          <label><input type="radio" name="q10" value="c"> C. Pantul tinggi</label>
+          <label><input type="radio" name="q10" value="d"> D. Pantul rendah</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>11. Permainan tenis meja termasuk…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q11" value="a"> A. Permainan net</label>
+          <label><input type="radio" name="q11" value="b"> B. Permainan lapangan</label>
+          <label><input type="radio" name="q11" value="c"> C. Permainan invasi</label>
+          <label><input type="radio" name="q11" value="d"> D. Permainan target</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>12. Tendangan sabit dalam pencak silat digunakan untuk…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q12" value="a"> A. Menyerang kepala</label>
+          <label><input type="radio" name="q12" value="b"> B. Menyapu kaki lawan</label>
+          <label><input type="radio" name="q12" value="c"> C. Bertahan</label>
+          <label><input type="radio" name="q12" value="d"> D. Mengunci</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>13. Dalam sepak bola, “offside” terjadi saat pemain…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q13" value="a"> A. Menyentuh bola dua kali</label>
+          <label><input type="radio" name="q13" value="b"> B. Berada di depan bola saat umpan</label>
+          <label><input type="radio" name="q13" value="c"> C. Memegang bola dengan tangan</label>
+          <label><input type="radio" name="q13" value="d"> D. Keluar lapangan</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>14. Bola yang digunakan dalam softball lebih…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q14" value="a"> A. Kecil daripada baseball</label>
+          <label><input type="radio" name="q14" value="b"> B. Besar daripada baseball</label>
+          <label><input type="radio" name="q14" value="c"> C. Sama dengan baseball</label>
+          <label><input type="radio" name="q14" value="d"> D. Lebih berat daripada baseball</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>15. Manakah yang termasuk permainan lapangan?</strong>
+        <div class="answers">
+          <label><input type="radio" name="q15" value="a"> A. Bulutangkis</label>
+          <label><input type="radio" name="q15" value="b"> B. Tenis lapangan</label>
+          <label><input type="radio" name="q15" value="c"> C. Bola voli</label>
+          <label><input type="radio" name="q15" value="d"> D. Pencak silat</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>16. Dalam bulutangkis, “drive” adalah pukulan…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q16" value="a"> A. Tinggi ke belakang</label>
+          <label><input type="radio" name="q16" value="b"> B. Rendah mendatar</label>
+          <label><input type="radio" name="q16" value="c"> C. Keras ke bawah</label>
+          <label><input type="radio" name="q16" value="d"> D. Lembut ke depan</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>17. Pukulan “sabet” dalam pencak silat dilakukan dengan…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q17" value="a"> A. Telapak tangan</label>
+          <label><input type="radio" name="q17" value="b"> B. Punggung tangan</label>
+          <label><input type="radio" name="q17" value="c"> C. Siku</label>
+          <label><input type="radio" name="q17" value="d"> D. Kepalan tangan</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>18. Dalam bola basket, “double dribble” terjadi saat…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q18" value="a"> A. Memantul bola, berhenti, lalu memantul lagi</label>
+          <label><input type="radio" name="q18" value="b"> B. Melempar bola ke ring dua kali</label>
+          <label><input type="radio" name="q18" value="c"> C. Menyentuh bola dua kali saat rebound</label>
+          <label><input type="radio" name="q18" value="d"> D. Berjalan tiga langkah</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>19. Permainan kriket termasuk…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q19" value="a"> A. Bola besar</label>
+          <label><input type="radio" name="q19" value="b"> B. Bola kecil</label>
+          <label><input type="radio" name="q19" value="c"> C. Permainan net</label>
+          <label><input type="radio" name="q19" value="d"> D. Permainan invasi</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>20. Dalam voli, “libero” adalah pemain yang…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q20" value="a"> A. Hanya bertahan</label>
+          <label><input type="radio" name="q20" value="b"> B. Hanya menyerang</label>
+          <label><input type="radio" name="q20" value="c"> C. Hanya menyervis</label>
+          <label><input type="radio" name="q20" value="d"> D. Cadangan</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>21. Manakah yang BUKAN teknik dasar pencak silat?</strong>
+        <div class="answers">
+          <label><input type="radio" name="q21" value="a"> A. Kuda-kuda</label>
+          <label><input type="radio" name="q21" value="b"> B. Tendangan</label>
+          <label><input type="radio" name="q21" value="c"> C. Pukulan</label>
+          <label><input type="radio" name="q21" value="d"> D. Passing</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>22. Dalam futsal, jumlah pemain inti adalah…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q22" value="a"> A. 4</label>
+          <label><input type="radio" name="q22" value="b"> B. 5</label>
+          <label><input type="radio" name="q22" value="c"> C. 6</label>
+          <label><input type="radio" name="q22" value="d"> D. 7</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>23. “Drop shot” dalam bulutangkis digunakan untuk…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q23" value="a"> A. Menyerang keras</label>
+          <label><input type="radio" name="q23" value="b"> B. Mengelabui lawan</label>
+          <label><input type="radio" name="q23" value="c"> C. Mengumpan tinggi</label>
+          <label><input type="radio" name="q23" value="d"> D. Menahan bola</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>24. Dalam softball, “strike zone” adalah area…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q24" value="a"> A. Di atas home plate</label>
+          <label><input type="radio" name="q24" value="b"> B. Di depan pitcher</label>
+          <label><input type="radio" name="q24" value="c"> C. Di antara lutut dan dada</label>
+          <label><input type="radio" name="q24" value="d"> D. Di samping batter</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>25. Permainan hoki termasuk…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q25" value="a"> A. Permainan net</label>
+          <label><input type="radio" name="q25" value="b"> B. Permainan invasi</label>
+          <label><input type="radio" name="q25" value="c"> C. Permainan lapangan</label>
+          <label><input type="radio" name="q25" value="d"> D. Permainan target</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>26. Pencak silat menggunakan jurus untuk…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q26" value="a"> A. Menyerang langsung</label>
+          <label><input type="radio" name="q26" value="b"> B. Latihan pola gerak</label>
+          <label><input type="radio" name="q26" value="c"> C. Pertahanan statis</label>
+          <label><input type="radio" name="q26" value="d"> D. Mengumpan bola</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>27. Dalam sepak bola, “corner kick” diberikan saat bola…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q27" value="a"> A. Keluar garis gawang oleh penyerang</label>
+          <label><input type="radio" name="q27" value="b"> B. Keluar garis gawang oleh bek</label>
+          <label><input type="radio" name="q27" value="c"> C. Menyentuh tiang gawang</label>
+          <label><input type="radio" name="q27" value="d"> D. Dihentikan kiper</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>28. Bola yang digunakan dalam tenis meja harus berwarna…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q28" value="a"> A. Putih atau oranye</label>
+          <label><input type="radio" name="q28" value="b"> B. Kuning atau hijau</label>
+          <label><input type="radio" name="q28" value="c"> C. Merah atau biru</label>
+          <label><input type="radio" name="q28" value="d"> D. Hitam atau putih</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>29. Dalam bola basket, “three-point line” berada pada jarak…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q29" value="a"> A. 6,25 m</label>
+          <label><input type="radio" name="q29" value="b"> B. 6,75 m</label>
+          <label><input type="radio" name="q29" value="c"> C. 7,25 m</label>
+          <label><input type="radio" name="q29" value="d"> D. 7,75 m</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>30. “Kuncian” dalam pencak silat digunakan untuk…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q30" value="a"> A. Menyerang</label>
+          <label><input type="radio" name="q30" value="b"> B. Mengunci gerakan</label>
+          <label><input type="radio" name="q30" value="c"> C. Mengelabui</label>
+          <label><input type="radio" name="q30" value="d"> D. Melompat</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>31. Permainan rugby termasuk…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q31" value="a"> A. Permainan net</label>
+          <label><input type="radio" name="q31" value="b"> B. Permainan invasi</label>
+          <label><input type="radio" name="q31" value="c"> C. Permainan lapangan</label>
+          <label><input type="radio" name="q31" value="d"> D. Permainan target</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>32. Dalam voli, “ace” terjadi saat servis…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q32" value="a"> A. Menyentuh net</label>
+          <label><input type="radio" name="q32" value="b"> B. Langsung masuk tanpa disentuh</label>
+          <label><input type="radio" name="q32" value="c"> C. Diterima lawan</label>
+          <label><input type="radio" name="q32" value="d"> D. Keluar lapangan</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>33. Dalam kasti, “tik” adalah…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q33" value="a"> A. Pukulan bola</label>
+          <label><input type="radio" name="q33" value="b"> B. Lari ke base</label>
+          <label><input type="radio" name="q33" value="c"> C. Lemparan bola</label>
+          <label><input type="radio" name="q33" value="d"> D. Tangkapan bola</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>34. Bola yang digunakan dalam floorball lebih…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q34" value="a"> A. Berat daripada hoki</label>
+          <label><input type="radio" name="q34" value="b"> B. Ringan dan berlubang</label>
+          <label><input type="radio" name="q34" value="c"> C. Padat dan keras</label>
+          <label><input type="radio" name="q34" value="d"> D. Sama dengan bola sepak</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>35. Manakah yang termasuk permainan target?</strong>
+        <div class="answers">
+          <label><input type="radio" name="q35" value="a"> A. Bowling</label>
+          <label><input type="radio" name="q35" value="b"> B. Bulutangkis</label>
+          <label><input type="radio" name="q35" value="c"> C. Sepak bola</label>
+          <label><input type="radio" name="q35" value="d"> D. Bola voli</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>36. Dalam pencak silat, “seni pernafasan” digunakan untuk…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q36" value="a"> A. Meningkatkan daya tahan</label>
+          <label><input type="radio" name="q36" value="b"> B. Mengatur tenaga</label>
+          <label><input type="radio" name="q36" value="c"> C. Mengelabui lawan</label>
+          <label><input type="radio" name="q36" value="d"> D. A &amp; B benar</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>37. Dalam voli, “deuce” terjadi saat skor…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q37" value="a"> A. 20–20</label>
+          <label><input type="radio" name="q37" value="b"> B. 0–0</label>
+          <label><input type="radio" name="q37" value="c"> C. 15–15</label>
+          <label><input type="radio" name="q37" value="d"> D. 24–24</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>38. “Pivot” dalam bola basket adalah teknik…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q38" value="a"> A. Memantul bola</label>
+          <label><input type="radio" name="q38" value="b"> B. Berputar dengan satu kaki</label>
+          <label><input type="radio" name="q38" value="c"> C. Melompat menembak</label>
+          <label><input type="radio" name="q38" value="d"> D. Menggiring bola</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>39. Dalam bulutangkis, “fault” terjadi saat…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q39" value="a"> A. Bola menyentuh net saat servis</label>
+          <label><input type="radio" name="q39" value="b"> B. Pukulan keluar lapangan</label>
+          <label><input type="radio" name="q39" value="c"> C. Pemain menyentuh net</label>
+          <label><input type="radio" name="q39" value="d"> D. Semua benar</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>40. Permainan lacrosse termasuk…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q40" value="a"> A. Permainan net</label>
+          <label><input type="radio" name="q40" value="b"> B. Permainan invasi</label>
+          <label><input type="radio" name="q40" value="c"> C. Permainan lapangan</label>
+          <label><input type="radio" name="q40" value="d"> D. Permainan target</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>41. Dalam pencak silat, “jurus tangan kosong” meliputi…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q41" value="a"> A. Pukulan dan tangkisan</label>
+          <label><input type="radio" name="q41" value="b"> B. Tendangan dan kuncian</label>
+          <label><input type="radio" name="q41" value="c"> C. A &amp; B benar</label>
+          <label><input type="radio" name="q41" value="d"> D. Hanya pukulan</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>42. Dalam softball, “home run” terjadi saat…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q42" value="a"> A. Memukul bola keluar lapangan</label>
+          <label><input type="radio" name="q42" value="b"> B. Berlari ke semua base</label>
+          <label><input type="radio" name="q42" value="c"> C. A &amp; B benar</label>
+          <label><input type="radio" name="q42" value="d"> D. Hanya memukul bola jauh</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>43. “Net fault” dalam voli terjadi saat pemain…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q43" value="a"> A. Menyentuh net saat spike</label>
+          <label><input type="radio" name="q43" value="b"> B. Melewati garis tengah</label>
+          <label><input type="radio" name="q43" value="c"> C. Melakukan servis ganda</label>
+          <label><input type="radio" name="q43" value="d"> D. Mengangkat bola dua kali</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>44. Dalam futsal, “kick-in” diberikan saat bola…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q44" value="a"> A. Keluar garis samping</label>
+          <label><input type="radio" name="q44" value="b"> B. Keluar garis gawang</label>
+          <label><input type="radio" name="q44" value="c"> C. Menyentuh tiang</label>
+          <label><input type="radio" name="q44" value="d"> D. Dihentikan kiper</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>45. Permainan petanque termasuk…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q45" value="a"> A. Bola kecil</label>
+          <label><input type="radio" name="q45" value="b"> B. Permainan target</label>
+          <label><input type="radio" name="q45" value="c"> C. Permainan net</label>
+          <label><input type="radio" name="q45" value="d"> D. A &amp; B benar</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>46. Dalam sepak bola, “penalty kick” diberikan saat pelanggaran di…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q46" value="a"> A. Kotak penalti</label>
+          <label><input type="radio" name="q46" value="b"> B. Tengah lapangan</label>
+          <label><input type="radio" name="q46" value="c"> C. Luar kotak penalti</label>
+          <label><input type="radio" name="q46" value="d"> D. Garis gawang</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>47. “Lob” dalam bulutangkis adalah pukulan…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q47" value="a"> A. Tinggi ke belakang</label>
+          <label><input type="radio" name="q47" value="b"> B. Rendah mendatar</label>
+          <label><input type="radio" name="q47" value="c"> C. Keras ke bawah</label>
+          <label><input type="radio" name="q47" value="d"> D. Lembut ke depan</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>48. Dalam pencak silat, “tapak suci” adalah aliran dari…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q48" value="a"> A. Jawa</label>
+          <label><input type="radio" name="q48" value="b"> B. Sumatera</label>
+          <label><input type="radio" name="q48" value="c"> C. Sulawesi</label>
+          <label><input type="radio" name="q48" value="d"> D. Kalimantan</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>49. Dalam bola basket, “technical foul” diberikan karena…</strong>
+        <div class="answers">
+          <label><input type="radio" name="q49" value="a"> A. Perilaku tidak sportif</label>
+          <label><input type="radio" name="q49" value="b"> B. Traveling</label>
+          <label><input type="radio" name="q49" value="c"> C. Double dribble</label>
+          <label><input type="radio" name="q49" value="d"> D. A &amp; B benar</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <strong>50. Manakah pernyataan benar tentang permainan invasi?</strong>
+        <div class="answers">
+          <label><input type="radio" name="q50" value="a"> A. Tujuannya menguasai wilayah lawan</label>
+          <label><input type="radio" name="q50" value="b"> B. Menggunakan bola besar atau kecil</label>
+          <label><input type="radio" name="q50" value="c"> C. Tidak ada kontak fisik</label>
+          <label><input type="radio" name="q50" value="d"> D. A &amp; B benar</label>
+        </div>
+      </div>
+      <!-- END SOAL -->
+
+      <div class="mt-16">
+        <button type="submit" id="submit-btn" class="primary" disabled>
+          Kumpulkan Jawaban (aktif setelah 30 menit)
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- SCREEN 4: HASIL / SERTIFIKAT -->
+  <div id="result-screen" class="card hidden">
+    <h2>Hasil Ujian</h2>
+    <p id="result-summary"></p>
+
+    <div class="cert" id="certificate">
+      <h2>SERTIFIKAT HASIL UJIAN</h2>
+      <h3>Assessment Akhir Semester Ganjil - PJOK Kelas 7</h3>
+
+      <div class="cert-row">
+        <div class="cert-item">
+          <strong>Nama</strong><br>
+          <span id="cert-name">-</span>
+        </div>
+        <div class="cert-item">
+          <strong>Kelas</strong><br>
+          <span id="cert-class">-</span>
+        </div>
+      </div>
+
+      <div class="cert-row mt-8">
+        <div class="cert-item">
+          <strong>Waktu Pengerjaan</strong><br>
+          <span id="cert-time-spent">-</span>
+        </div>
+        <div class="cert-item">
+          <strong>Jawaban Benar</strong><br>
+          <span id="cert-correct">0</span>
+        </div>
+        <div class="cert-item">
+          <strong>Jawaban Salah</strong><br>
+          <span id="cert-wrong">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16">
+      <button class="primary" id="btn-print">Cetak Sertifikat</button>
+      <button class="secondary" id="btn-share">Bagikan Sertifikat</button>
+      <button class="secondary" id="btn-restart">Ulangi Ujian</button>
+    </div>
+
+    <p class="info mt-8">
+      Cetak sertifikat dengan tombol “Cetak Sertifikat”, atau gunakan fitur berbagi
+      pada perangkat dengan tombol “Bagikan Sertifikat”.
+    </p>
+  </div>
+</div>
+
+<script>
+  // --- KONFIGURASI WAKTU (dalam detik) ---
+  const TOTAL_TIME = 90 * 60;      // 90 menit
+  const MIN_SUBMIT_TIME = 30 * 60; // 30 menit
+
+  // --- STATE GLOBAL ---
+  let studentName = "";
+  let studentClass = "";
+  let timeLeft = TOTAL_TIME;
+  let timerInterval = null;
+  let examStartedAt = null;
+  let examRunning = false;
+
+  // Kunci jawaban PERKIRAAN – silakan sesuaikan dengan kunci resmi
+  const answerKey = {
+    q1: "b",
+    q2: "b",
+    q3: "d",
+    q4: "b",
+    q5: "b",
+    q6: "c",
+    q7: "a",
+    q8: "b",
+    q9: "c",
+    q10: "d",
+    q11: "a",
+    q12: "b",
+    q13: "b",
+    q14: "b",
+    q15: "b",
+    q16: "b",
+    q17: "b",
+    q18: "a",
+    q19: "b",
+    q20: "a",
+    q21: "d",
+    q22: "b",
+    q23: "b",
+    q24: "c",
+    q25: "b",
+    q26: "b",
+    q27: "b",
+    q28: "a",
+    q29: "b",
+    q30: "b",
+    q31: "b",
+    q32: "b",
+    q33: "d",
+    q34: "b",
+    q35: "a",
+    q36: "d",
+    q37: "d",
+    q38: "b",
+    q39: "d",
+    q40: "b",
+    q41: "c",
+    q42: "c",
+    q43: "a",
+    q44: "a",
+    q45: "d",
+    q46: "a",
+    q47: "a",
+    q48: "a",
+    q49: "a",
+    q50: "d"
+  };
+
+  const startScreen = document.getElementById("start-screen");
+  const instructionScreen = document.getElementById("instruction-screen");
+  const examScreen = document.getElementById("exam-screen");
+  const resultScreen = document.getElementById("result-screen");
+
+  const identityForm = document.getElementById("identity-form");
+  const quizForm = document.getElementById("quiz-form");
+  const btnStartExam = document.getElementById("btn-start-exam");
+  const btnBackIdentity = document.getElementById("btn-back-identity");
+  const submitBtn = document.getElementById("submit-btn");
+
+  const badgeName = document.getElementById("badge-name");
+  const badgeClass = document.getElementById("badge-class");
+  const timerDisplay = document.getElementById("timer-display");
+  const minSubmitInfo = document.getElementById("min-submit-info");
+
+  const resultSummary = document.getElementById("result-summary");
+  const certName = document.getElementById("cert-name");
+  const certClass = document.getElementById("cert-class");
+  const certTimeSpent = document.getElementById("cert-time-spent");
+  const certCorrect = document.getElementById("cert-correct");
+  const certWrong = document.getElementById("cert-wrong");
+
+  const btnPrint = document.getElementById("btn-print");
+  const btnShare = document.getElementById("btn-share");
+  const btnRestart = document.getElementById("btn-restart");
+
+  function showScreen(screen) {
+    startScreen.classList.add("hidden");
+    instructionScreen.classList.add("hidden");
+    examScreen.classList.add("hidden");
+    resultScreen.classList.add("hidden");
+    screen.classList.remove("hidden");
+  }
+
+  function formatTime(seconds) {
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  function updateTimerUI() {
+    timerDisplay.textContent = formatTime(timeLeft);
+
+    const elapsed = TOTAL_TIME - timeLeft;
+    if (elapsed < MIN_SUBMIT_TIME) {
+      const remaining = MIN_SUBMIT_TIME - elapsed;
+      const m = Math.floor(remaining / 60);
+      const s = remaining % 60;
+      minSubmitInfo.textContent =
+        " (Anda bisa submit setelah " +
+        String(m).padStart(2, "0") + ":" +
+        String(s).padStart(2, "0") + " lagi)";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Kumpulkan Jawaban (aktif setelah 30 menit)";
+    } else {
+      minSubmitInfo.textContent = "";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Kumpulkan Jawaban";
+    }
+  }
+
+  function startTimer() {
+    timeLeft = TOTAL_TIME;
+    examStartedAt = Date.now();
+    examRunning = true;
+    updateTimerUI();
+
+    if (timerInterval) {
+      clearInterval(timerInterval);
+    }
+
+    timerInterval = setInterval(() => {
+      if (!examRunning) return;
+
+      timeLeft--;
+      if (timeLeft <= 0) {
+        timeLeft = 0;
+        updateTimerUI();
+        clearInterval(timerInterval);
+        examRunning = false;
+        alert("Waktu ujian telah habis. Jawaban akan dikumpulkan otomatis.");
+        submitExam();
+      } else {
+        updateTimerUI();
+      }
+    }, 1000);
+  }
+
+  function enterFullscreen() {
+    const elem = document.documentElement;
+    if (elem.requestFullscreen) {
+      elem.requestFullscreen();
+    } else if (elem.webkitRequestFullscreen) {
+      elem.webkitRequestFullscreen();
+    } else if (elem.msRequestFullscreen) {
+      elem.msRequestFullscreen();
+    }
+  }
+
+  function exitFullscreen() {
+    if (document.exitFullscreen) {
+      document.exitFullscreen();
+    } else if (document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
+    } else if (document.msExitFullscreen) {
+      document.msExitFullscreen();
+    }
+  }
+
+  function resetExam(reason) {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    examRunning = false;
+    timeLeft = TOTAL_TIME;
+    examStartedAt = null;
+    updateTimerUI();
+
+    quizForm.reset();
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Kumpulkan Jawaban (aktif setelah 30 menit)";
+
+    showScreen(startScreen);
+
+    if (reason) {
+      alert(reason);
+    }
+  }
+
+  function submitExam(event) {
+    if (event) event.preventDefault();
+
+    const now = Date.now();
+    const elapsedSeconds = examStartedAt
+      ? Math.round((now - examStartedAt) / 1000)
+      : (TOTAL_TIME - timeLeft);
+
+    const formData = new FormData(quizForm);
+    let correct = 0;
+    let wrong = 0;
+    const total = Object.keys(answerKey).length;
+
+    for (const [qName, rightAnswer] of Object.entries(answerKey)) {
+      const userAnswer = formData.get(qName);
+      if (!userAnswer) {
+        wrong++;
+      } else if (userAnswer === rightAnswer) {
+        correct++;
+      } else {
+        wrong++;
+      }
+    }
+
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    examRunning = false;
+
+    const minutes = Math.floor(elapsedSeconds / 60);
+    const seconds = elapsedSeconds % 60;
+    const timeString = minutes + " menit " + seconds + " detik";
+
+    certName.textContent = studentName;
+    certClass.textContent = studentClass;
+    certTimeSpent.textContent = timeString;
+    certCorrect.textContent = correct;
+    certWrong.textContent = wrong;
+
+    const scorePercent = Math.round((correct / total) * 100);
+    resultSummary.innerHTML =
+      `Anda menjawab <strong>${correct}</strong> benar dan <strong>${wrong}</strong> salah ` +
+      `dari total <strong>${total}</strong> soal. ` +
+      `Skor perkiraan: <strong>${scorePercent}%</strong>.`;
+
+    showScreen(resultScreen);
+    exitFullscreen();
+  }
+
+  identityForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nameValue = document.getElementById("student-name").value.trim();
+    const classValue = document.getElementById("student-class").value.trim();
+
+    if (!nameValue || !classValue) {
+      alert("Silakan isi nama dan kelas.");
+      return;
+    }
+
+    studentName = nameValue;
+    studentClass = classValue;
+
+    showScreen(instructionScreen);
+  });
+
+  btnBackIdentity.addEventListener("click", () => {
+    showScreen(startScreen);
+  });
+
+  btnStartExam.addEventListener("click", () => {
+    if (!studentName || !studentClass) {
+      alert("Identitas tidak ditemukan. Silakan isi kembali.");
+      showScreen(startScreen);
+      return;
+    }
+
+    badgeName.textContent = "Nama: " + studentName;
+    badgeClass.textContent = "Kelas: " + studentClass;
+
+    showScreen(examScreen);
+    enterFullscreen();
+    startTimer();
+  });
+
+  quizForm.addEventListener("submit", (e) => {
+    const elapsed = TOTAL_TIME - timeLeft;
+    if (elapsed < MIN_SUBMIT_TIME) {
+      e.preventDefault();
+      alert("Anda belum bisa mengumpulkan jawaban sebelum 30 menit pertama berakhir.");
+      return;
+    }
+    submitExam(e);
+  });
+
+  btnPrint.addEventListener("click", () => {
+    window.print();
+  });
+
+  btnShare.addEventListener("click", async () => {
+    const text =
+      `Sertifikat Hasil Ujian\n` +
+      `Nama: ${studentName}\n` +
+      `Kelas: ${studentClass}\n` +
+      `Waktu Pengerjaan: ${certTimeSpent.textContent}\n` +
+      `Benar: ${certCorrect.textContent}\n` +
+      `Salah: ${certWrong.textContent}`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "Sertifikat Hasil Ujian",
+          text
+        });
+      } catch (err) {
+        // user cancel
+      }
+    } else {
+      alert("Fitur berbagi tidak didukung di perangkat ini.\n\n" + text);
+    }
+  });
+
+  btnRestart.addEventListener("click", () => {
+    resetExam();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (examRunning && document.hidden) {
+      resetExam("Anda keluar dari mode ujian (misalnya menekan tombol Home atau berpindah aplikasi). Ujian diulang dari awal.");
+      exitFullscreen();
+    }
+  });
+
+  window.addEventListener("beforeunload", (e) => {
+    if (examRunning) {
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  });
+</script>
+</body>
+</html>
